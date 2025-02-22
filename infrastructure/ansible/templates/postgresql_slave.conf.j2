@@ -1,0 +1,8 @@
+# Slave PostgreSQL configuration
+listen_addresses = '*'
+max_connections = 100
+shared_buffers = 128MB
+wal_level = replica
+hot_standby = on
+primary_conninfo = 'host={{ hostvars['postgresql_master']['private_ip'] }} port=5432 user=replicator password={{ replication_password }}'
+promote_trigger_file = '/tmp/promote_trigger' 

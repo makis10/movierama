@@ -1,0 +1,15 @@
+# Master PostgreSQL configuration
+listen_addresses = '*'
+port = 5432
+max_connections = 100
+shared_buffers = 128MB
+wal_level = replica
+max_wal_senders = 10
+wal_keep_size = 1GB
+synchronous_commit = on
+archive_mode = on
+archive_command = 'cd .'
+
+# Replication
+max_replication_slots = 10
+hot_standby = on 

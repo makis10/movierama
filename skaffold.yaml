@@ -1,0 +1,38 @@
+apiVersion: skaffold/v4beta9
+kind: Config
+metadata:
+  name: movierama
+build:
+  artifacts:
+    - image: movierama-webapp
+      context: webapp
+      docker:
+        dockerfile: Dockerfile
+      sync:
+        infer:
+          - "**/*.py"
+  local:
+    push: false
+    useBuildkit: true
+    useDockerCLI: true
+
+deploy:
+  helm:
+    releases:
+      - name: movierama
+        chartPath: kubernetes/helm
+        namespace: movierama
+        createNamespace: true
+        upgradeOnChange: true
+        valuesFiles:
+          - kubernetes/helm/values.yaml
+        wait: true
+        setValues:
+          image.repository: movierama-webapp
+          image.tag: local
+portForward:
+- resourceType: service
+  resourceName: webapp
+  namespace: movierama
+  port: 8080
+  localPort: 8080

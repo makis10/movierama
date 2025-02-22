@@ -1,0 +1,4 @@
+apiVersion: v2
+name: movierama
+description: A Helm chart for Movierama
+version: 0.1.0 

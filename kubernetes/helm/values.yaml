@@ -1,0 +1,48 @@
+image:
+  repository: movierama-webapp
+  tag: latest
+  pullPolicy: IfNotPresent
+
+namespace: movierama
+createNamespace: true
+
+service:
+  name: webapp
+  port: 8080
+  targetPort: 8080
+  type: LoadBalancer
+  app: webapp
+
+configMap:
+  name: webapp-config
+  DB_NAME: "postgres"
+  DB_USER: "replicator"
+
+secret:
+  name: webapp-secret
+  # DB_PASSWORD: {{ .Values.replication_password }}
+
+deployment:
+  name: webapp
+  app: webapp
+  container:
+    name: webapp
+    image: movierama-webapp
+    imagePullPolicy: IfNotPresent
+    port: 8080
+    resources:
+      limits:
+        memory: 128Mi
+        cpu: 100m
+      requests:
+        memory: 64Mi
+        cpu: 50m
+  livenessProbe:
+    initialDelaySeconds: 5
+    periodSeconds: 5
+  readinessProbe:
+    initialDelaySeconds: 5
+    periodSeconds: 5
+
+DB_HOST: 44.193.78.145
+replication_password: "kG9GxkMcbzx85rVpuhLKDBVkJAHYmxxizEVuXAfniG8="
